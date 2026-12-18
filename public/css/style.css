@@ -340,17 +340,14 @@ ol {
   flex-shrink: 0;
 }
 
-.brand__mark {
-  display: grid;
-  place-items: center;
+/* Round portrait; the accent ring replaces the old orange "A" tile */
+.brand__avatar {
+  display: block;
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--serif);
-  font-size: 15px;
-  line-height: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .brand__name {
