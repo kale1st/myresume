@@ -340,14 +340,12 @@ ol {
   flex-shrink: 0;
 }
 
-/* Round portrait; the accent ring replaces the old orange "A" tile */
+/* Portrait logo: the whole photo, uncropped, with softly rounded corners */
 .brand__avatar {
   display: block;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 2px var(--accent);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
 .brand__name {
