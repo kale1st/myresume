@@ -1,27 +1,59 @@
-# Myresume
+# azizkale.com
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.4.
+Personal résumé site of Aziz Kale — a single static page written in plain
+HTML, CSS and JavaScript. No framework, no build step, no dependencies.
 
-## Development server
+Live: <https://azizkale.com/>
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Structure
 
-## Code scaffolding
+```
+public/                 ← everything that is published
+  index.html            ← all page content (edit texts here)
+  css/style.css         ← all styles; design tokens (colours, fonts) at the top
+  js/main.js            ← small enhancements: mobile menu, footer year
+  assets/
+    aziz-kale-cv.pdf    ← downloadable résumé
+    favicon.ico
+    img/projects/       ← project screenshots
+  robots.txt
+  sitemap.xml
+firebase.json           ← Firebase Hosting settings
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The page works without JavaScript: every text is in `index.html`, so search
+engines can read it directly.
 
-## Build
+## Run locally
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Any static file server works. With Python:
 
-## Running unit tests
+```sh
+python -m http.server 5500 --directory public
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Then open <http://localhost:5500>.
 
-## Running end-to-end tests
+Or with the Firebase CLI (same behaviour as production):
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```sh
+firebase serve --only hosting
+```
 
-## Further help
+## Common edits
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| What                    | Where                                                           |
+| ----------------------- | --------------------------------------------------------------- |
+| Add a job               | `index.html` → section `#resume` → copy one `<li class="job">`  |
+| Add a project           | `index.html` → section `#projects` → copy one `<article class="project-card">`, put the image in `assets/img/projects/` |
+| Add an article          | `index.html` → section `#articles` → copy one `<a class="article-card">` |
+| Replace the CV          | overwrite `public/assets/aziz-kale-cv.pdf` (keep the file name) |
+| Change colours or fonts | top of `css/style.css` (`:root` variables)                      |
+
+After changing content, also update `<lastmod>` in `public/sitemap.xml`.
+
+## Deploy
+
+```sh
+firebase deploy --only hosting
+```
